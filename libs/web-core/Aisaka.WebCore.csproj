@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <TargetFramework>net10.0</TargetFramework>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <Nullable>enable</Nullable>
+        <NoWarn>8618</NoWarn>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="..\configuration\Aisaka.Configuration.csproj" />
+        <ProjectReference Include="..\logging\Aisaka.Logging.csproj" />
+        <ProjectReference Include="..\models\Aisaka.Models.csproj" />
+        <ProjectReference Include="..\dto\Aisaka.Dto.csproj" />
+        <ProjectReference Include="..\services\Aisaka.Services.csproj" />
+        <ProjectReference Include="..\libraries\Aisaka.Libraries.csproj" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <PackageReference Include="Newtonsoft.Json" Version="13.0.5-beta1" />
+        <PackageReference Include="JWT" Version="11.1.0" />
+    </ItemGroup>
+</Project>

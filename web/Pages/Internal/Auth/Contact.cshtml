@@ -1,0 +1,91 @@
+@page "/auth/contact"
+@model Aisaka.Web.Pages.Contact
+
+@{
+    Layout = "Internal/Shared/_Layout";
+}
+
+@section MetaTags {
+    <title>Contact - Aisaka</title>
+    <meta name="description" content="Ways you may contact us. Do not use this for password resets or account recovery." />
+    <meta name="twitter:card" content="summary" />
+    <meta property="og:site_name" content="Aisaka" />
+    <meta property="og:url" content="@Request.Scheme://@Request.Host/auth/contact" />
+    <meta property="og:title" content="Contact" />
+    <meta property="og:description" content="Ways you may contact us. Do not use this for password resets or account recovery." />
+    <meta property="og:image" content="@Request.Scheme://@Request.Host/img/caelusC.png" />
+}
+
+<style>
+    body {
+        background-color: #0c0c0c !important;
+        color: #ffffff !important;
+    }
+
+    .exchcont {
+        max-width: 720px;
+        margin: 50px auto;
+    }
+
+    .exchcard {
+        background-color: #121212;
+        border: 1px solid #2a2a2a;
+        border-radius: 10px;
+        box-shadow: 0 0 20px rgba(255, 255, 255, 0.05);
+        padding: 25px;
+    }
+
+        .exchcard h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            font-weight: 700;
+            color: #ffffff;
+        }
+
+        .exchcard p {
+            color: #ffffff;
+            font-size: 0.95rem;
+        }
+
+        .exchcard .text-success,
+        .exchcard .text-danger {
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .exchcard .form-control {
+            background-color: #1b1b1b;
+            color: #ffffff;
+            border: 1px solid #3a3a3a;
+            border-radius: 5px;
+            padding: 8px;
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        .exchcard a {
+            color: #1a73e8 !important;
+            text-decoration: underline;
+        }
+
+            .exchcard a:hover {
+                color: #63a4ff !important;
+            }
+
+    .small-note {
+        font-size: 0.9rem;
+        color: #bdbdbd;
+    }
+</style>
+
+<div class="exchcont">
+    <div class="exchcard">
+        <h2>Contact</h2>
+
+        <p>All inquiries should be sent by email to <span class="fw-bold">support@@@Request.Host</span>.</p>
+
+        <p class="small-note">Please do not send questions regarding password resets or account recovery. If you cannot reset your password through the <a href="/auth/password-reset">password reset page</a>, we cannot assist you.</p>
+
+        <p class="small-note mt-3">Messages sent via any contact method not listed above (including, but not limited to, our domain registrar or web host) will be ignored.</p>
+    </div>
+</div>

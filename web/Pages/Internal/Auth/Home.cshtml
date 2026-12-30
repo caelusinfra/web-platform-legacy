@@ -1,0 +1,209 @@
+@page "/auth/home"
+@model Aisaka.Web.Pages.Home
+
+@{
+    Layout = "Internal/Shared/_Layout";
+}
+
+@section MetaTags {
+    <title>Aisaka</title>
+    <meta name="description" content="Aisaka :D" />
+    <meta name="twitter:card" content="summary" />
+    <meta property="og:site_name" content="Aisaka" />
+    <meta property="og:url" content="@Request.Scheme://@Request.Host" />
+    <meta property="og:title" content="Aisaka" />
+    <meta property="og:description" content="Aisaka :D" />
+    <meta property="og:image" content="@Request.Scheme://@Request.Host/img/caelusC.png" />
+    <meta name="google-site-verification" content="ZX-MbvG-p2ysN8EQU8gi2CuFd_Uh_IiwsfRaL6FV-BM" />
+}
+
+
+<style>
+    .navbar-auth {
+        margin-bottom: -1px;
+    }
+
+    body {
+        overflow-x: hidden;
+        background-color: #0c0c0cff !important;
+        color: #ffffff !important;
+    }
+
+    #carouselIndicators {
+        background: #000;
+    }
+
+    img.c-home {
+        max-height: 60vh;
+        min-height: 370px;
+        object-fit: cover;
+        opacity: 0.5;
+    }
+
+    .carousel-text {
+        z-index: 3;
+        position: relative;
+        top: 0;
+        height: 0;
+        overflow: visible;
+        text-shadow: 1px 1px 3px rgba(0,0,0,0.9);
+    }
+
+        .carousel-text h1 {
+            font-size: 5rem;
+            color: #fff;
+            padding-top: 1rem;
+        }
+
+        .carousel-text p {
+            color: #fff;
+            font-weight: 500;
+        }
+
+    .selling-points > li {
+        margin: 1rem 0;
+    }
+
+    .container, .row {
+        background-color: transparent !important;
+    }
+
+    .container-one {
+        background-color: #0c0c0cff !important;
+        color: #ffffff !important;
+        padding-top: 6rem;
+    }
+
+    .container-two {
+        background-color: #0c0c0cff !important;
+        color: #ffffff !important;
+        padding-top: 4rem;
+        padding-bottom: 2rem;
+    }
+
+    .container-one .bg-dark {
+        background-color: #0c0c0cff !important;
+    }
+
+    .container-two .bg-dark {
+        background-color: #0c0c0cff !important;
+    }
+
+    .container-one h3,
+    .container-one p,
+    .container-one li,
+    .container-one span,
+    .container-one a {
+        color: #ffffff !important;
+    }
+
+    .container-two h3,
+    .container-two p,
+    .container-two li,
+    .container-two span,
+    .container-two a {
+        color: #ffffff !important;
+    }
+
+    .privacy-link {
+        color: #ffffff !important;
+        text-decoration: underline;
+    }
+
+    .carousel-center-block {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        z-index: 10;
+        text-align: center;
+        width: 90%;
+        max-width: 600px;
+    }
+
+    .carousel-center-block p {
+        font-size: 1.5rem;
+        font-weight: 600;
+    }
+</style>
+
+<div class="row">
+    <div class="col-12">
+        <div id="carouselIndicators" class="carousel slide carousel-fade" data-bs-ride="carousel">
+            @if (!Model.isAuthenticated)
+            {
+                <div class="carousel-center-block">
+                    <p>Just authorize with your Discord account and sign up!</p>
+                    <a href="https://apis.@Aisaka.Configuration.ReallyBasedUrl/v1/discord/url" class="btn btn-dark">Authorize your Discord</a>
+                </div>
+            }
+            <div class="carousel-indicators">
+                <button type="button" data-bs-target="#carouselIndicators" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+                <button type="button" data-bs-target="#carouselIndicators" data-bs-slide-to="1" aria-label="Slide 2"></button>
+                <button type="button" data-bs-target="#carouselIndicators" data-bs-slide-to="2" aria-label="Slide 3"></button>
+                <button type="button" data-bs-target="#carouselIndicators" data-bs-slide-to="3" aria-label="Slide 4"></button>
+                <button type="button" data-bs-target="#carouselIndicators" data-bs-slide-to="4" aria-label="Slide 5"></button>
+            </div>
+
+            <div class="carousel-inner">
+                <div class="carousel-item active">
+                    <img src="/UnsecuredContent/ImageOne.png" class="c-home d-block w-100" alt="An in game screenshot">
+                    <div class="carousel-caption d-none d-md-block">
+                        <div class="carousel-text-bg">
+                            <h1>R6 EMOTES</h1>
+                            <p>A game by furry</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="carousel-item">
+                    <img src="/UnsecuredContent/ImageTwo.png" class="c-home d-block w-100" alt="An in game screenshot">
+                    <div class="carousel-caption d-none d-md-block">
+                        <div class="carousel-text-bg">
+                            <h1>Ragdoll Engine</h1>
+                            <p>A game by 79aux</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="carousel-item">
+                    <img src="/UnsecuredContent/ImageThree.png" class="c-home d-block w-100" alt="An in game screenshot">
+                    <div class="carousel-caption d-none d-md-block">
+                        <div class="carousel-text-bg">
+                            <h1>Natural Disaster Survival</h1>
+                            <p>A game by Linkmon99</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="carousel-item">
+                    <img src="/UnsecuredContent/ImageFour.png" class="c-home d-block w-100" alt="An in game screenshot">
+                    <div class="carousel-caption d-none d-md-block">
+                        <div class="carousel-text-bg">
+                            <h1>Boombox Hangout</h1>
+                            <p>A game by unknown user</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="carousel-item">
+                    <img src="/UnsecuredContent/ImageFive.png" class="c-home d-block w-100" alt="An in game screenshot">
+                    <div class="carousel-caption d-none d-md-block">
+                        <div class="carousel-text-bg">
+                            <h1>Trade Hangout</h1>
+                            <p>A game by Aetherius</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            <button class="carousel-control-prev" type="button" data-bs-target="#carouselIndicators" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Previous</span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#carouselIndicators" data-bs-slide="next">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Next</span>
+            </button>
+        </div>
+    </div>
+</div>
+

@@ -1,0 +1,158 @@
+@page "/internal/limiteds"
+@model Aisaka.Web.Pages.Internal.CollectibleInventory
+
+@{
+    Layout = "Internal/Shared/_Layout";
+}
+
+@section MetaTags {
+    <title>@Model.username's Limiteds - Aisaka</title>
+    <meta name="description" content="Aisaka :D" />
+    <meta name="twitter:card" content="summary" />
+    <meta property="og:site_name" content="Aisaka" />
+    <meta property="og:url" content="@Request.Scheme://@Request.Host" />
+    <meta property="og:title" content="@Model.username's Limiteds" />
+    <meta property="og:description" content="Total RAP: @Model.totalRap.ToString("N0")" />
+    <meta property="og:image" content="@Request.Scheme://@Request.Host/img/caelusC.png" />
+}
+
+<style>
+    body {
+        background-color: #0c0c0c !important;
+        color: #ffffff !important;
+    }
+
+    .inventory-container {
+        max-width: 1000px;
+        margin: 40px auto;
+        padding: 20px;
+    }
+
+        .inventory-container .card {
+            background-color: #121212;
+            border: 1px solid #2a2a2a;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.05);
+            padding: 5px;
+        }
+
+    .inventory-header {
+        display: flex;
+        align-items: center;
+        margin-bottom: 20px;
+        gap: 15px;
+    }
+
+        .inventory-header img {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #3a3a3a;
+        }
+
+        .inventory-header .username {
+            font-weight: bold;
+            font-size: 1.3rem;
+            margin: 0;
+        }
+
+        .inventory-header .rap {
+            margin: 0;
+            font-size: 1rem;
+            color: #dddddd;
+        }
+
+    .inventory-container p,
+    .inventory-container li {
+        color: #ffffff;
+        font-size: 0.95rem;
+    }
+
+    .inventory-container .text-danger {
+        text-align: center;
+        margin-bottom: 15px;
+    }
+
+    .inventory-container .fw-bolder {
+        color: #ffffff;
+    }
+
+    .inventory-container .card img {
+        background-color: #1b1b1b;
+        border: 1px solid #3a3a3a;
+        border-radius: 5px;
+        margin-bottom: 5px;
+    }
+
+    .inventory-container .card-body p {
+        margin: 2px 0;
+        font-size: 0.9rem;
+        color: #dddddd;
+        text-overflow: ellipsis;
+        overflow: hidden;
+        white-space: nowrap;
+    }
+
+    .inventory-container .card-body {
+        padding: 5px;
+    }
+
+    .inventory-container a {
+        text-decoration: none;
+        color: #1a73e8;
+    }
+
+        .inventory-container a:hover {
+            color: #63a4ff;
+        }
+</style>
+
+<div class="inventory-container">
+    @if (Model.errorMessage != null)
+    {
+    <p class="text-danger mb-0">@Model.errorMessage</p>
+    }
+    else
+    {
+    <div class="inventory-header">
+        <img id="avatarHeadshot" src="@Model.headshotUrl" alt="Avatar" />
+        <div>
+            <p class="username">@Model.username's Limiteds</p>
+            <p class="rap">Total RAP: <span class="fw-bold">@Model.totalRap.ToString("N0")</span></p>
+        </div>
+    </div>
+
+    @if (Model.inventory.Count == 0)
+        {
+    <p class="text-center mt-4">@Model.username doesn't have any limiteds. How unfortunate :(</p>
+        }
+        else
+        {
+    <div class="row">
+        @foreach (var item in Model.inventory)
+                {
+        <div class="col-6 col-sm-4 col-md-3 col-lg-2 mb-3">
+            <div class="card">
+                <a href="/catalog/@item.assetId/--">
+                    <img class="w-100 mx-auto" src="/thumbs/asset.ashx?assetId=@item.assetId" />
+                </a>
+                <div class="card-body">
+                    <p class="mb-0 fw-bolder text-truncate">@item.name</p>
+                    <p class="mb-0 text-truncate">RAP: @item.recentAveragePrice.ToString("N0")</p>
+                    @if (item.serialNumber != null)
+                                {
+                    <p class="mb-0 text-truncate">Serial: #@(item.serialNumber) of @(item.serialCount?.ToString() ?? "-")</p>
+                                }
+                                else
+                                {
+                    <p class="mb-0 text-truncate">UAID: @item.userAssetId</p>
+                                }
+                </div>
+            </div>
+        </div>
+                }
+    </div>
+        }
+    }
+</div>

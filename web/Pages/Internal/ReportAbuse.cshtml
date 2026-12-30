@@ -1,0 +1,138 @@
+@page "/internal/report-abuse"
+@using Aisaka.Models.AbuseReport
+@model Aisaka.Web.Pages.Internal.ReportAbuse
+
+@{
+    Layout = "Internal/Shared/_Layout";
+}
+
+@section MetaTags {
+    <title>Report Abuse - Aisaka</title>
+    <meta name="description" content="Aisaka :D" />
+    <meta name="twitter:card" content="summary" />
+    <meta property="og:site_name" content="Aisaka" />
+    <meta property="og:url" content="@Request.Scheme://@Request.Host" />
+    <meta property="og:title" content="Report Abuse" />
+    <meta property="og:description" content="Report an abusive player." />
+    <meta property="og:image" content="@Request.Scheme://@Request.Host/img/caelusC.png" />
+}
+
+<style>
+    body {
+        background-color: #0c0c0c !important;
+        color: #ffffff !important;
+    }
+
+    .report-container {
+        max-width: 500px;
+        margin: 80px auto;
+        background-color: #121212;
+        border: 1px solid #2a2a2a;
+        border-radius: 10px;
+        padding: 30px;
+        box-shadow: 0 0 20px rgba(255,255,255,0.05);
+    }
+
+        .report-container h3 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .report-container label {
+            display: block;
+            margin-top: 15px;
+            margin-bottom: 5px;
+        }
+
+        .report-container textarea,
+        .report-container input,
+        .report-container select {
+            background-color: #1b1b1b;
+            color: #ffffff;
+            border: 1px solid #3a3a3a;
+            border-radius: 5px;
+            width: 100%;
+            padding: 0.375rem 0.75rem;
+        }
+
+            .report-container textarea:focus,
+            .report-container input:focus,
+            .report-container select:focus {
+                border-color: #1a73e8;
+                box-shadow: 0 0 0 0.2rem rgba(26,115,232,0.25);
+                outline: none;
+                background-color: #1e1e1e;
+            }
+
+        .report-container .btn-dark {
+            width: 100%;
+            margin-top: 20px;
+        }
+
+
+        .report-container .text-success,
+        .report-container .text-danger {
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        .report-container p,
+        .report-container li {
+            color: #ffffff;
+            font-size: 0.95rem;
+        }
+
+        .report-container a {
+            color: #1a73e8;
+            text-decoration: underline;
+        }
+
+            .report-container a:hover {
+                color: #63a4ff;
+            }
+
+    .fst-italic {
+        color: #bbbbbb;
+        font-size: 0.85rem;
+    }
+</style>
+
+<div class="report-container">
+    <h3>Report Abuse</h3>
+
+    @if (Model.successMessage != null)
+    {
+    <p class="text-success">@Model.successMessage</p>
+    }
+    @if (Model.failureMessage != null)
+    {
+    <p class="text-danger">@Model.failureMessage</p>
+    }
+
+    <p>
+        Fill out the form below to report a player. Make sure you read all fields carefully —
+        if your report is invalid, it will be deleted. We will try to act on your report as soon as possible.
+    </p>
+
+    <form method="POST">
+        <label>Select a Report Reason</label>
+        <select name="reportReason">
+            <option value="None">None</option>
+            <option value="@AbuseReportReason.BadChatMessagesInGame">In-Game Chat (harassment, slurs, etc.)</option>
+            <option value="@AbuseReportReason.BadPrivateMessage">Private Message</option>
+        </select>
+
+        <label class="mt-3">Enter a report message. Try to include as much detail as possible, such as names of users involved and links to screenshots (if applicable).</label>
+        <textarea name="reportMessage" rows="5" maxlength="1000" placeholder="Report details here.">@Model.reportMessage</textarea>
+
+        <p class="fst-italic mt-2">
+            If you need to include images, upload them to a site such as
+            <a href="https://imgur.com/upload" target="_blank" rel="noopener noreferrer">Imgur</a>,
+            <a href="https://imgbb.com/" target="_blank" rel="noopener noreferrer">ImgBB</a>,
+            or Discord, then paste a link to them.
+        </p>
+
+        @Html.AntiForgeryToken()
+        <input type="submit" class="btn btn-dark" value="Submit" />
+    </form>
+</div>

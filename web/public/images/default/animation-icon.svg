@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="420" height="420" viewBox="0 0 420 420" xmlns="http://www.w3.org/2000/svg">
+  <rect width="420" height="420" fill="#e8e8e8"/>
+  
+  <!-- Clapperboard body -->
+  <rect x="70" y="140" width="280" height="220" rx="8" fill="#ff9500"/>
+  <rect x="70" y="140" width="280" height="220" rx="8" fill="none" stroke="#d67d00" stroke-width="4"/>
+  
+  <!-- Clapperboard top (clapper) -->
+  <g transform="translate(70, 80) rotate(0)">
+    <rect x="0" y="0" width="280" height="70" rx="8" fill="#ff9500"/>
+    <rect x="0" y="0" width="280" height="70" rx="8" fill="none" stroke="#d67d00" stroke-width="4"/>
+    
+    <!-- Stripes on clapper -->
+    <rect x="10" y="10" width="40" height="50" fill="#fff"/>
+    <rect x="60" y="10" width="40" height="50" fill="#d67d00"/>
+    <rect x="110" y="10" width="40" height="50" fill="#fff"/>
+    <rect x="160" y="10" width="40" height="50" fill="#d67d00"/>
+    <rect x="210" y="10" width="40" height="50" fill="#fff"/>
+    <rect x="260" y="10" width="10" height="50" fill="#d67d00"/>
+  </g>
+  
+  <!-- Display area -->
+  <rect x="90" y="180" width="240" height="160" rx="4" fill="#fff"/>
+  
+  <!-- Play button -->
+  <circle cx="210" cy="260" r="40" fill="#ff9500"/>
+  <polygon points="200,240 235,260 200,280" fill="#fff"/>
+</svg>

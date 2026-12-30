@@ -1,0 +1,165 @@
+@page "/internal/download"
+@model Aisaka.Web.Pages.Internal.Download
+
+@{
+    Layout = "Internal/Shared/_Layout";
+}
+
+@section MetaTags {
+    <title>Downloads - Aisaka</title>
+    <meta name="description" content="Aisaka :D" />
+    <meta name="twitter:card" content="summary" />
+    <meta property="og:site_name" content="Aisaka" />
+    <meta property="og:url" content="@Request.Scheme://@Request.Host" />
+    <meta property="og:title" content="Downloads" />
+    <meta property="og:description" content="Downloads for all our clients and studio versions." />
+    <meta property="og:image" content="@Request.Scheme://@Request.Host/img/caelusC.png" />
+}
+
+<style>
+    .exchcont {
+        max-width: 800px;
+        margin: 50px auto;
+    }
+
+    .exchcard {
+        background-color: #121212;
+        border: 1px solid #2a2a2a;
+        border-radius: 10px;
+        box-shadow: 0 0 20px rgba(255, 255, 255, 0.05);
+        padding: 20px;
+        text-align: center;
+        margin-bottom: 20px;
+    }
+
+        .exchcard img.download-img {
+            width: 100%;
+            max-width: 150px;
+            height: auto;
+            object-fit: contain;
+            margin: 0 auto 15px auto;
+            display: block;
+            border-radius: 10px;
+        }
+
+        .exchcard h4 {
+            color: #ffffff;
+            font-weight: 600;
+            margin-top: 10px;
+        }
+
+        .exchcard a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+            .exchcard a:hover h4 {
+                color: #1a73e8;
+            }
+
+    h1 {
+        color: #ffffff;
+        text-align: center;
+        margin-bottom: 10px;
+        font-weight: 700;
+    }
+
+    h2 {
+        color: #ffffff;
+        text-align: center;
+        margin-bottom: 15px;
+        font-weight: 500;
+        font-size: 1.5rem;
+    }
+
+    p {
+        color: #ffffff;
+        text-align: center;
+        margin-bottom: 30px;
+        font-size: 0.95rem;
+    }
+
+    .row.download-row {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 20px;
+    }
+
+    @@media (max-width: 768px) {
+        .exchcard {
+            padding: 15px;
+        }
+    }
+
+    a.disabled-link {
+        pointer-events: none;
+        opacity: 0.6;
+        cursor: default;
+    }
+</style>
+
+<div class="exchcont">
+    <h1>Downloads</h1>
+    <p>Download Aisaka to get into the game.</p>
+
+    <h2>Clients</h2>
+    <div class="row download-row">
+        <div class="col-6 col-md-4">
+            <div class="exchcard">
+                <a href="https://github.com/caelusinfra/windows-bootstrapper/releases">
+                    <img alt="Windows Bootstrapper" class="download-img" src="/img/windows.png">
+                    <h4>Windows</h4>
+                </a>
+            </div>
+        </div>
+
+        <div class="col-6 col-md-4">
+            <div class="exchcard">
+                <a href="https://github.com/resynthesise/Aisaka-Mac/releases">
+                    <img alt="Mac Bootstrapper" class="download-img" src="/img/mac.png">
+                    <h4>Mac</h4>
+                </a>
+            </div>
+        </div>
+
+        <div class="col-6 col-md-4">
+            <div class="exchcard">
+                <a href="https://github.com/resynthesise/caelus-mobile/releases">
+                    <img alt="Android App" class="download-img" src="/img/android.png">
+                    <h4>Android</h4>
+                </a>
+            </div>
+        </div>
+
+        <div class="col-6 col-md-4">
+            <div class="exchcard">
+            <a class="disabled-link" href="#" aria-disabled="true" tabindex="-1">
+                <img alt="iOS App" class="download-img" src="/img/mac.png">
+                <h4>iOS</h4>
+            </a>
+            </div>
+        </div>
+    </div>
+
+    <h2>Studio</h2>
+    <div class="row download-row">
+        <div class="col-6 col-md-4">
+            <div class="exchcard">
+                <a href="https://github.com/caelusinfra/windows-bootstrapper/releases">
+                    <img alt="Windows Studio" class="download-img" src="/img/windows.png">
+                    <h4>Windows</h4>
+                </a>
+            </div>
+        </div>
+
+        <div class="col-6 col-md-4">
+            <div class="exchcard">
+            <a class="disabled-link" href="#" aria-disabled="true" tabindex="-1">
+                <img alt="Mac" class="download-img" src="/img/mac.png">
+                <h4>Mac</h4>
+            </a>
+            </div>
+        </div>
+    </div>
+</div>

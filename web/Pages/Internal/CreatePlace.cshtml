@@ -1,0 +1,113 @@
+@page "/internal/create-place"
+@model Aisaka.Web.Pages.Internal.CreatePlace
+
+@{
+    Layout = "Internal/Shared/_Layout";
+}
+
+@section MetaTags {
+    <title>Create a Place - Aisaka</title>
+    <meta name="description" content="Aisaka :D" />
+    <meta name="twitter:card" content="summary" />
+    <meta property="og:site_name" content="Aisaka" />
+    <meta property="og:url" content="@Request.Scheme://@Request.Host" />
+    <meta property="og:title" content="Create a Place" />
+    <meta property="og:description" content="Aisaka :D" />
+    <meta property="og:image" content="@Request.Scheme://@Request.Host/img/caelusC.png" />
+}
+
+<style>
+    .exchcont {
+        max-width: 600px;
+        margin: 50px auto;
+    }
+
+    .exchcard {
+        background-color: #121212;
+        border: 1px solid #2a2a2a;
+        border-radius: 10px;
+        box-shadow: 0 0 20px rgba(255, 255, 255, 0.05);
+        padding: 25px;
+    }
+
+        .exchcard h3 {
+            text-align: center;
+            margin-bottom: 20px;
+            font-weight: 700;
+            color: #ffffff;
+        }
+
+        .exchcard p {
+            color: #ffffff;
+            font-size: 0.95rem;
+            margin-bottom: 15px;
+        }
+
+        .exchcard ul {
+            padding-left: 20px;
+            margin-bottom: 15px;
+            color: #ffffff;
+        }
+
+        .exchcard li {
+            margin-bottom: 10px;
+        }
+
+        .exchcard a {
+            color: #1a73e8;
+            text-decoration: none;
+        }
+
+            .exchcard a:hover {
+                color: #63a4ff;
+            }
+
+        .exchcard .text-success {
+            color: #00cc66;
+            font-weight: 600;
+        }
+
+        .exchcard .text-danger {
+            color: #ff4c4c;
+            font-weight: 600;
+        }
+
+        .exchcard .btn-dark {
+            width: 100%;
+            margin-top: 15px;
+        }
+</style>
+
+<div class="exchcont">
+    <div class="exchcard">
+        <h3>Create a Place</h3>
+
+        @if (Model.successUrl != null)
+        {
+        <p><span class="text-success">Place created successfully.</span> To upload your game, click <a href="@Model.successUrl">here</a>. You should bookmark the upload URL as it is not visible elsewhere.</p>
+        }
+        else if (Model.errorMessage != null)
+        {
+        <p><span class="text-danger">@Model.errorMessage</span></p>
+        }
+
+        <p>Due to the cost associated with creating each place (server hours, disk space, place conversion, etc), place creation is limited to specific users. The requirements for your account are listed below:</p>
+        <ul>
+            <li>Your account needs to be at least 1 day old.</li>
+            <li>Your account must have some activity: at least a few friends, a customized avatar, time spent playing games, etc. (We don’t list specifics to prevent abuse.)</li>
+        </ul>
+
+        <p>In addition, you should also meet these requirements (although we don't check for them, and they aren't a necessity):</p>
+        <ul>
+            <li>You should have a computer with access to Roblox Studio and our own version (which can be found <a href="/internal/download">here</a>).</li>
+            <li>You should have some experience creating Roblox games. You might run into issues like a specific lua API not working the same on our site as it does on Roblox, which would require either changes to code or removal of certain features.</li>
+            <li>You should understand this system is experimental; many APIs, such as DataStoreService and HttpService, are not fully functional or completely unavailable.</li>
+        </ul>
+
+        <p>To create a place, click the button below. If your account is not eligible, you will be given an error message detailing the problem.</p>
+        <form method="post">
+            @Html.AntiForgeryToken()
+            <input type="submit" class="btn btn-dark" value="Create Place" />
+        </form>
+    </div>
+</div>

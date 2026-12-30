@@ -1,0 +1,26 @@
+<Solution>
+  <Configurations>
+    <Platform Name="Any CPU" />
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="libs/configuration/Aisaka.Configuration.csproj" />
+  <Project Path="libs/data-access/Aisaka.DataAccess.csproj" />
+  <Project Path="libs/file-formats/Aisaka.FileFormats.csproj" />
+  <Project Path="libs/grid/client/Aisaka.Grid.Client.csproj" />
+  <Project Path="libs/grid/commands/Aisaka.Grid.Commands.csproj" />
+  <Project Path="libs/libraries/Aisaka.Libraries.csproj" />
+  <Project Path="libs/dto/Aisaka.Dto.csproj" />
+  <Project Path="libs/logging/Aisaka.Logging.csproj" />
+  <Project Path="libs/metrics/Aisaka.Metrics.csproj" />
+  <Project Path="libs/models/Aisaka.Models.csproj" />
+  <Project Path="libs/rendering/Aisaka.Rendering.csproj" />
+  <Project Path="libs/services/Aisaka.Services.csproj" />
+
+  <Project Path="libs/client-settings/Aisaka.ClientSettings.csproj" />
+  <Project Path="libs/economy/Aisaka.Economy.csproj" />
+
+
+  <Project Path="libs/web-core/Aisaka.WebCore.csproj" />
+  <Project Path="web/Aisaka.Web.csproj" />
+</Solution>

@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RootNamespace>Aisaka.FileFormats</RootNamespace>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+<ItemGroup>
+    <PackageReference Include="Evergine.Bindings.Draco" Version="2025.10.14.20" />
+    <!-- Used by the place/model file reader (Instances/). -->
+    <PackageReference Include="K4os.Compression.LZ4" Version="1.3.8" />
+    <PackageReference Include="Konscious.Security.Cryptography.Blake2" Version="1.1.1" />
+  </ItemGroup>
+</Project>

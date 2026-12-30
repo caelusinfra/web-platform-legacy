@@ -1,0 +1,106 @@
+@page "/auth/privacy"
+@model Aisaka.Web.Pages.Auth.Privacy
+
+@{
+    Layout = "Internal/Shared/_Layout";
+}
+
+@section MetaTags {
+    <title>Privacy - Aisaka</title>
+    <meta name="description" content="Privacy information. What we store and how you can remove your data." />
+    <meta name="twitter:card" content="summary" />
+    <meta property="og:site_name" content="Aisaka" />
+    <meta property="og:url" content="@Request.Scheme://@Request.Host/auth/privacy" />
+    <meta property="og:title" content="Privacy" />
+    <meta property="og:description" content="Privacy information. What we store and how you can remove your data." />
+    <meta property="og:image" content="@Request.Scheme://@Request.Host/img/caelusC.png" />
+}
+
+<style>
+    body {
+        background-color: #0c0c0c !important;
+        color: #ffffff !important;
+    }
+
+    .exchcont {
+        max-width: 720px;
+        margin: 50px auto;
+    }
+
+    .exchcard {
+        background-color: #121212;
+        border: 1px solid #2a2a2a;
+        border-radius: 10px;
+        box-shadow: 0 0 20px rgba(255, 255, 255, 0.05);
+        padding: 25px;
+    }
+
+        .exchcard h2 {
+            text-align: center;
+            margin-bottom: 8px;
+            font-weight: 700;
+            color: #ffffff;
+        }
+
+        .exchcard .updated {
+            text-align: center;
+            color: #bdbdbd;
+            margin-bottom: 18px;
+        }
+
+        .exchcard p,
+        .exchcard li {
+            color: #ffffff;
+            font-size: 0.95rem;
+            line-height: 1.45;
+        }
+
+        .exchcard ul {
+            padding-left: 1.15rem;
+        }
+
+        .exchcard .fw-bolder {
+            font-weight: 700;
+        }
+
+        .exchcard a {
+            color: #1a73e8 !important;
+            text-decoration: underline;
+        }
+
+            .exchcard a:hover {
+                color: #63a4ff !important;
+            }
+
+    .small-note {
+        font-size: 0.9rem;
+        color: #bdbdbd;
+    }
+</style>
+
+<div class="exchcont">
+    <div class="exchcard">
+        <h2>Privacy Information</h2>
+        <div class="updated">Last Updated: June 1st, 2026</div>
+
+        <p>Here's a list of the type of data we store, as well as how you can delete it.</p>
+
+        <ul>
+            <li class="mb-0"><span class="fw-bolder">If all you do is visit the website</span> (without performing any actions like logging in or signing up), the only data stored is your user agent (sent automatically by your browser - it usually contains your browser, its version, and your operating system). This data is cleared roughly every 3 months and is used purely for detecting bots and other malicious users.</li>
+
+            <li class="mt-3 mb-0"><span class="fw-bolder">If you create an account</span>, your username, password and IP address are both stored (passwords hashed using <a href="https://en.wikipedia.org/wiki/Argon2">argon2</a>, IPs hashed using <a href="https://en.wikipedia.org/wiki/SHA-2">SHA-512</a>) along with account creation data and any on-site data generated at creation time (such as your avatar and its thumbnail). Your hashed IP address is stored for 90 days, for the purposes of abuse detection.</li>
+
+            <li class="mt-3 mb-0"><span class="fw-bolder">If you log in to an account</span>, your hashed IP address is stored for 90 days, and we track login attempts.</li>
+
+            <li class="mt-3 mb-0"><span class="fw-bolder">If you play games</span>, your IP address and any MAC addresses are hashed and stored for abuse detection purposes. IP hashes are kept for 90 days and MAC hashes for 1 year. IPs are hashed using <a href="https://en.wikipedia.org/wiki/SHA-2">SHA-512</a>, whilst MAC addresses are hashed using <a href="https://en.wikipedia.org/wiki/HMAC">HMAC-SHA256</a>.</li>
+
+            <li class="mt-3 mb-0"><span class="fw-bolder">If you link a Discord account</span>, we store your Discord user ID and associate it with your Aisaka account. Linking a Discord account is required to join games and purchase items.</li>
+        </ul>
+
+        <p>Any information you directly input into the website (such as descriptions or status updates) is saved. Every status update you make is stored permanently; only your most recent description is kept. Outfits you create, your latest avatar and its thumbnail, and any uploaded content (images, etc.) are saved to the site. Uploaded content may remain unless removed for violating our <a href="/auth/tos">terms of service</a> or is explicitly deleted.</p>
+
+        <p>You can request an account deletion by <a href="/auth/account-deletion">clicking here</a>. You must be offline for one week before deletion; your last online is updated when you visit while logged in, so log out and schedule deletion after a week. For abuse detection purposes, your hashed IP and MAC addresses are stored until their normal expiry (90 days and 1 year) even after your account is deleted.</p>
+
+        <p class="small-note">Aisaka/Aisaka makes use of <a href="https://www.hcaptcha.com/privacy">HCaptcha</a>, <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare</a>, and <a href="https://www.jsdelivr.com/terms/privacy-policy-jsdelivr-net">jsDelivr</a>, which have their own privacy policies.</p>
+    </div>
+</div>

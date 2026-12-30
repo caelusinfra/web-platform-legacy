@@ -1,0 +1,1 @@
+global using ControllerBase = Aisaka.WebCore.Controllers.ControllerBase;

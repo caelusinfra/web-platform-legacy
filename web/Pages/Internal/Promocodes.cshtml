@@ -1,0 +1,38 @@
+
+@page "/internal/promocodes"
+@model Aisaka.Web.Pages.Promocodes
+
+@{
+    Layout = "Internal/Shared/_Layout";
+}
+
+@section MetaTags {
+    <title>Promocodes - Aisaka</title>
+}
+
+<div class="col-lg-6 offset-lg-3 my-2">
+    <h4 class="mb-2">Promocodes</h4>
+    <div class="card" style="background-color: #121212;">
+        <div class="card-body">
+            @if (Model.errorMessage != null)
+            {
+                <p><span class="text-danger">@Model.errorMessage</span></p>
+            }
+            @if (Model.awardMessage != null)
+            {
+                <p><span class="text-success">@Model.awardMessage</span></p>
+            }
+            <form method="post">
+                @Html.AntiForgeryToken()
+                <input type="text" class="form-control mb-2" placeholder="Promocode" name="promocode" style="
+                    background-color: #1b1b1b;
+                    color: #ffffff;
+                    border: 1px solid #3a3a3a;
+                    border-radius: 5px;
+                    width: 100%;
+                ">
+                <button class="btn btn-dark px-5" type="submit">Redeem</button>
+            </form>
+        </div>
+    </div>
+</div>

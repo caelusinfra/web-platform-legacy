@@ -1,0 +1,47 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <NoWarn>8618</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Evergine.Bindings.Draco" Version="2025.10.14.20" />
+    <PackageReference Include="NetCord" Version="1.0.0-alpha.490" />
+    <PackageReference Include="NetCord.Services" Version="1.0.0-alpha.490" />
+    <PackageReference Include="JWT" Version="11.1.0" />
+    <PackageReference Include="Microsoft.VisualStudio.Web.CodeGeneration.Design" Version="10.0.2" />
+    <PackageReference Include="NuGet.Packaging" Version="7.6.0" />
+    <PackageReference Include="NuGet.Protocol" Version="7.6.0" />
+    <PackageReference Include="Swashbuckle.AspNetCore" Version="10.2.3" />
+
+    <PackageReference Include="Microsoft.EntityFrameworkCore" Version="10.0.11" />
+    <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="10.0.3" />
+  </ItemGroup>
+
+  <ItemGroup>
+<ProjectReference Include="..\libs\configuration\Aisaka.Configuration.csproj" />
+    <ProjectReference Include="..\libs\dto\Aisaka.Dto.csproj" />
+    <ProjectReference Include="..\libs\libraries\Aisaka.Libraries.csproj" />
+    <ProjectReference Include="..\libs\models\Aisaka.Models.csproj" />
+    <ProjectReference Include="..\libs\services\Aisaka.Services.csproj" />
+    <ProjectReference Include="..\libs\data-access\Aisaka.DataAccess.csproj" />
+    <ProjectReference Include="..\libs\client-settings\Aisaka.ClientSettings.csproj" />
+    <ProjectReference Include="..\libs\economy\Aisaka.Economy.csproj" />
+
+    <ProjectReference Include="..\libs\web-core\Aisaka.WebCore.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <_ContentIncludedByDefault Remove="Pages\Admi\Home.cshtml" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="public\**" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="..\libs\libraries\Templates\**" Link="Templates\%(RecursiveDir)%(Filename)%(Extension)" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="..\libs\libraries\Json\**" Link="Json\%(RecursiveDir)%(Filename)%(Extension)" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>

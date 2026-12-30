@@ -1,0 +1,8 @@
+**/obj
+**/Properties
+**/appsettings.json
+**/game-servers.json
+**/bin
+.vs
+.DS_Store
+.vscode

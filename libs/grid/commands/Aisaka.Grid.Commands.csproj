@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <Description>Shared library containing models used by RCC for specific script execution actions.</Description>
+
+    <Version>1.2.4</Version>
+  </PropertyGroup>
+  
+  <!-- Embed all Scripts/*.lua files into the assembly -->
+  <ItemGroup>
+    <None Remove="src\Scripts\**\*.lua" />
+    <EmbeddedResource Include="src\Scripts\**\*.lua" />
+  </ItemGroup>
+</Project>

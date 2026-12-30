@@ -1,0 +1,133 @@
+@page "/auth/tos"
+@model Aisaka.Web.Pages.Auth.Privacy
+
+@{
+    Layout = "Internal/Shared/_Layout";
+}
+
+@section MetaTags {
+    <title>Terms of Service - Aisaka</title>
+    <meta name="description" content="The Aisaka Terms of Service." />
+    <meta name="twitter:card" content="summary" />
+    <meta property="og:site_name" content="Aisaka" />
+    <meta property="og:url" content="@Request.Scheme://@Request.Host/auth/tos" />
+    <meta property="og:title" content="Terms of Service" />
+    <meta property="og:description" content="The Aisaka Terms of Service." />
+    <meta property="og:image" content="@Request.Scheme://@Request.Host/img/caelusC.png" />
+}
+
+<style>
+    body {
+        background-color: #0c0c0c !important;
+        color: #ffffff !important;
+    }
+
+    .exchcont {
+        max-width: 720px;
+        margin: 50px auto;
+    }
+
+    .exchcard {
+        background-color: #121212;
+        border: 1px solid #2a2a2a;
+        border-radius: 10px;
+        box-shadow: 0 0 20px rgba(255, 255, 255, 0.05);
+        padding: 25px;
+    }
+
+        .exchcard h2 {
+            text-align: center;
+            margin-bottom: 8px;
+            font-weight: 700;
+            color: #ffffff;
+        }
+
+        .exchcard .updated {
+            text-align: center;
+            color: #bdbdbd;
+            margin-bottom: 18px;
+        }
+
+        .exchcard p,
+        .exchcard li {
+            color: #ffffff;
+            font-size: 0.95rem;
+            line-height: 1.45;
+        }
+
+        .exchcard ul {
+            padding-left: 1.15rem;
+        }
+
+        .exchcard .fw-bolder {
+            font-weight: 700;
+        }
+
+        .exchcard a {
+            color: #1a73e8 !important;
+            text-decoration: underline;
+        }
+
+            .exchcard a:hover {
+                color: #63a4ff !important;
+            }
+
+    .small-note {
+        font-size: 0.9rem;
+        color: #bdbdbd;
+    }
+</style>
+
+<div class="exchcont">
+    <div class="exchcard">
+        <h2>Terms of Service</h2>
+        <div class="updated">Last Updated October 19, 2025</div>
+
+        <p>This is essentially just a list of rules for our platform. We reserve the right to update these terms at any time without notice - check here periodically. For privacy information, <a href="/auth/privacy">click here</a>.</p>
+
+        <p>A violation of any of these rules may result in a temporary or permanent ban. New accounts will often receive permanent bans on first infractions, while established accounts may receive temporary bans depending on severity.</p>
+
+        <p class="mb-0 fw-bolder">Text Guidelines</p>
+        <p>These apply everywhere on-site, such as in-game chat, group walls and etc.</p>
+        <ul>
+            <li>
+                <span class="fw-bolder">Do not discriminate or harass people.</span> Light swearing is permitted, but slurs used as insults are not allowed.
+            </li>
+            <li>
+                <span class="fw-bolder">Do not reveal personal information</span> - your own or others'.
+            </li>
+            <li>
+                <span class="fw-bolder">Avoid starting drama.</span> Do not create posts "exposing" someone. If you are concerned about a user, report it to a moderator.
+            </li>
+            <li>
+                <span class="fw-bolder">Do not advertise off-platform content.</span> Anything mentioning or related to Aisaka is fine; spamming "join my site" or promoting unrelated channels is not and will lead to bans.
+            </li>
+        </ul>
+
+        <p class="mt-4 mb-0 fw-bolder">Image Guidelines</p>
+        <p>In addition to the text rules above, these rules apply to images uploaded to the site:</p>
+        <ul>
+            <li>
+                <span class="fw-bolder">No violent or gory content.</span>
+            </li>
+            <li>
+                <span class="fw-bolder">Do not upload images containing real people</span> (exceptions may be made for public figures where identity is obvious).
+            </li>
+            <li>
+                <span class="fw-bolder">No pornographic content.</span>
+            </li>
+        </ul>
+
+        <p class="mt-4 mb-0 fw-bolder">Other Notes</p>
+        <ul>
+            <li>
+                <span class="fw-bolder">You are responsible for your account security.</span> Password resets and account recovery are handled case-by-case - choose a strong password and keep it safe.
+            </li>
+            <li>
+                <span class="fw-bolder">Advertising rules:</span> Do not use our ad system to promote irrelevant external content (unknown sites, personal channels, etc.). Ads should be relevant to Aisaka and any content on-site.
+            </li>
+        </ul>
+
+        <p class="small-note mt-3">If you believe a ban is in error, please make a ticket in our <a href="/auth/discord">Discord</a>.</p>
+    </div>
+</div>

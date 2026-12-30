@@ -1,0 +1,138 @@
+@page "/auth/login"
+@model Aisaka.Web.Pages.Auth.Login
+
+@{
+    Layout = "Internal/Shared/_Layout";
+}
+
+@section MetaTags {
+    <title>Login - Aisaka</title>
+    <meta name="description" content="Aisaka :D" />
+    <meta name="twitter:card" content="summary" />
+    <meta property="og:site_name" content="Aisaka" />
+    <meta property="og:url" content="@Request.Scheme://@Request.Host" />
+    <meta property="og:title" content="Login" />
+    <meta property="og:description" content="Aisaka :D" />
+    <meta property="og:image" content="@Request.Scheme://@Request.Host/img/caelusC.png" />
+}
+
+<style>
+    body {
+        background-color: #0c0c0c !important;
+        color: #ffffff !important;
+    }
+
+    .exchcont {
+        max-width: 420px;
+        margin: 50px auto;
+    }
+
+    .exchcard {
+        background-color: #121212;
+        border: 1px solid #2a2a2a;
+        border-radius: 10px;
+        box-shadow: 0 0 20px rgba(255, 255, 255, 0.05);
+        padding: 25px;
+    }
+
+        .exchcard h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            font-weight: 700;
+            color: #ffffff;
+        }
+
+        .exchcard p {
+            color: #ffffff;
+            font-size: 0.95rem;
+        }
+
+        .exchcard .text-success,
+        .exchcard .text-danger {
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .exchcard .form-control {
+            background-color: #1b1b1b;
+            color: #ffffff;
+            border: 1px solid #3a3a3a;
+            border-radius: 5px;
+            padding: 8px;
+            width: 100%;
+            margin-top: 10px;
+        }
+
+            .exchcard .form-control:focus {
+                background-color: #1e1e1e;
+                border-color: #1a73e8;
+                box-shadow: 0 0 0 0.2rem rgba(26, 115, 232, 0.25);
+                color: #ffffff;
+            }
+
+        .exchcard label {
+            font-weight: 600;
+            margin-top: 10px;
+        }
+
+        .exchcard .btn-dark {
+            width: 100%;
+            margin-top: 15px;
+        }
+
+    .alert-warning {
+        background-color: #2a2200;
+        color: #ffcc00;
+        border: 1px solid #ffcc00;
+        margin-bottom: 20px;
+    }
+
+    .h-captcha {
+        display: flex;
+        justify-content: center;
+        margin-top: 15px;
+        margin-bottom: 15px;
+    }
+
+    .exchcard a {
+        color: #1a73e8 !important;
+        text-decoration: underline;
+    }
+
+        .exchcard a:hover {
+            color: #63a4ff !important;
+        }
+</style>
+
+<div class="exchcont">
+    <div class="exchcard">
+        <h2>Login</h2>
+
+        <p class="text-center">
+            If you do not have an account, you can create one
+            <a href="https://apis.@Aisaka.Configuration.ReallyBasedUrl/v1/discord/url">here</a>.
+        </p>
+
+        @if (Model.errorMessage != null)
+        {
+        <p class="text-danger">@Model.errorMessage</p>
+        }
+
+        <form method="post">
+            <input disabled="@Model.loginDisabled" type="text" placeholder="Username" name="username" class="form-control" />
+            <input disabled="@Model.loginDisabled" type="password" placeholder="Password" name="password" class="form-control" />
+
+            @if (Model.resetPasswordEnabled)
+            {
+            <p class="text-center mt-2"><a href="/auth/password-reset">Reset Password</a></p>
+            }
+
+            <div class="h-captcha" data-sitekey="@Model.siteKey" data-theme="dark"></div>
+
+            @Html.AntiForgeryToken()
+            <input disabled="@Model.loginDisabled" class="btn btn-dark" type="submit" value="Login" />
+        </form>
+    </div>
+</div>
+
+<script src="https://js.hcaptcha.com/1/api.js" async defer></script>

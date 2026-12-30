@@ -1,0 +1,132 @@
+@page "/auth/notapproved"
+@model Aisaka.Web.Pages.NotApproved
+
+@{
+    Layout = "Internal/Shared/_Layout";
+}
+
+@section MetaTags {
+    <title>Not Approved - Aisaka</title>
+}
+
+<style>
+    body {
+        background-color: #0c0c0c !important;
+        color: #ffffff !important;
+    }
+
+    .exchcont {
+        max-width: 720px;
+        margin: 50px auto;
+    }
+
+    .exchcard {
+        background-color: #121212;
+        border: 1px solid #2a2a2a;
+        border-radius: 10px;
+        box-shadow: 0 0 20px rgba(255, 255, 255, 0.05);
+        padding: 25px;
+    }
+
+        .exchcard h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            font-weight: 700;
+            color: #ffffff;
+        }
+
+        .exchcard p {
+            color: #ffffff;
+            font-size: 0.95rem;
+        }
+
+        .exchcard .text-success,
+        .exchcard .text-danger {
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .exchcard .form-control {
+            background-color: #1b1b1b;
+            color: #ffffff;
+            border: 1px solid #3a3a3a;
+            border-radius: 5px;
+            padding: 8px;
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        .exchcard .btn-success {
+            background-color: #1fa73a;
+            border-color: #1fa73a;
+            color: #fff;
+            width: auto;
+            padding: .5rem 1rem;
+        }
+
+            .exchcard .btn-success:hover {
+                background-color: #178f2f;
+                border-color: #178f2f;
+            }
+
+    .alert-secondary {
+        background-color: #161616;
+        border: 1px solid #2a2a2a;
+        color: #e6e6e6;
+    }
+
+    .exchcard a {
+        color: #1a73e8 !important;
+        text-decoration: underline;
+    }
+
+        .exchcard a:hover {
+            color: #63a4ff !important;
+        }
+
+    .small-note {
+        font-size: 0.9rem;
+        color: #bdbdbd;
+    }
+</style>
+
+<div class="exchcont">
+    <div class="exchcard">
+        <h2>Account Banned</h2>
+
+        <p class="mb-0">
+            @if (Model.ban.expiredAt != null)
+            {
+            <span>Your account has been temporarily banned for the following reason:</span>
+            }
+            else
+            {
+            <span>Your account has been permanently banned for the following reason:</span>
+            }
+        </p>
+
+        <div class="alert alert-secondary mt-3 mb-3">
+            <p class="mb-0">@Model.ban.reason</p>
+            <p class="mb-0 fst-italic mt-4">Ban created: @Model.ban.createdAt.ToString("f")</p>
+            @if (Model.ban.expiredAt != null)
+            {
+            <p class="mb-0 fst-italic mt-1">Ban expiration: @Model.ban.expiredAt.Value.ToString("f")</p>
+            }
+        </div>
+
+        @if (Model.ban.canUnlock)
+        {
+        <p>You may unlock your account by clicking the button below. Further violations may lead to account deletion.</p>
+        <form method="post" class="mt-3">
+            <input type="submit" name="unlockAccount" value="Unlock Account" class="btn btn-success" />
+            @Html.AntiForgeryToken()
+        </form>
+        }
+        else
+        {
+        <p>If you attempt to create new accounts to bypass a ban, we may ban them at any time.</p>
+        }
+
+        <p class="small-note mt-4">If you believe this ban is in error, please make a ticket in our <a href="/auth/discord">Discord</a>.</p>
+    </div>
+</div>
